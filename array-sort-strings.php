@@ -2,35 +2,7 @@
 
 ini_set('memory_limit', '2048M');
 
-/**
- * Get all user-defined functions that start with a given prefix.
- *
- * @param string $prefix
- * @return array
- */
-function getFunctionsByPrefix(string $prefix): array
-{
-	$functions = get_defined_functions();
-
-	return array_values(
-		array_filter(
-			$functions['user'],
-			static function (string $fn) use ($prefix): bool {
-				return stripos($fn, $prefix) === 0;
-			}
-		)
-	);
-}
-
-function formatBytes(int $bytes): string {
-	$units = ['B', 'KB', 'MB', 'GB'];
-	$i = 0;
-	while ($bytes >= 1024 && $i < count($units) - 1) {
-		$bytes /= 1024;
-		$i++;
-	}
-	return sprintf("%.2f %s", $bytes, $units[$i]);
-}
+require_once __DIR__ . '/common.php';
 
  function benchmark(callable $fn, string $label, int $iterations = 10, int $warmup = 3): array
 {

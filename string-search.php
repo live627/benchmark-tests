@@ -1,17 +1,6 @@
 <?php
 
-/**
- * Format bytes as human-readable string.
- */
-function format_bytes(int $bytes): string {
-	$units = ['B', 'KB', 'MB', 'GB'];
-	$i = 0;
-	while ($bytes >= 1024 && $i < count($units) - 1) {
-		$bytes /= 1024;
-		$i++;
-	}
-	return sprintf("%.2f %s", $bytes, $units[$i]);
-}
+require_once __DIR__ . '/common.php';
 
 /**
  * Run and time a benchmark callable.
@@ -141,7 +130,7 @@ function run(int $length, string $position): void {
 			"%-25s : %8.3f ms | %8s | found: %s\n",
 			$r['label'],
 			$r['time_ms'],
-			format_bytes($r['mem_used']),
+			formatBytes($r['mem_used']),
 			$r['found']
 		);
 	}

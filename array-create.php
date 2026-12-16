@@ -1,14 +1,6 @@
 <?php
 
-function formatBytes(int $bytes): string {
-	$units = ['B', 'KB', 'MB', 'GB'];
-	$i = 0;
-	while ($bytes >= 1024 && $i < count($units) - 1) {
-		$bytes /= 1024;
-		$i++;
-	}
-	return sprintf("%.2f %s", $bytes, $units[$i]);
-}
+require_once __DIR__ . '/common.php';
 
 function benchmark(callable $fn, string $label): array {
 	gc_collect_cycles();
